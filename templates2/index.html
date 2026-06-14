@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clone Detector — Direct Link Scanner</title>
+    <meta name="description" content="Detect cloned and phishing websites by comparing official and suspect URLs directly.">
+    <link rel="stylesheet" href="/static2/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div style="text-align:right;padding-right:20px;">
+            <a href="/logout" style="font-size:0.85rem;color:#7a7a8c;text-decoration:none;font-family:'Inter',sans-serif;">Logout →</a>
+        </div>
+        <h1>🛡️ Clone Detector</h1>
+        <p class="subtitle">Direct Link Comparison (No Crawler)</p>
+    </header>
+
+    <!-- Input Section -->
+    <main>
+        <div class="input-row">
+            <div class="input-box">
+                <label for="official-url">Official Page Link</label>
+                <input type="url" id="official-url" placeholder="https://example.com/page" />
+            </div>
+            <div class="input-box">
+                <label for="suspect-url">Suspect Page Link</label>
+                <input type="url" id="suspect-url" placeholder="https://suspect-site.com/page" />
+            </div>
+        </div>
+
+        <button id="scan-btn" onclick="startScan()">🔍 Scan Now</button>
+
+        <!-- Loading -->
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Scanning in progress… this may take a minute.</p>
+        </div>
+
+        <!-- Error -->
+        <p id="error-msg" class="hidden error-text"></p>
+
+        <!-- Results -->
+        <div id="results" class="hidden">
+
+            <h2>Scan Results</h2>
+
+            <!-- Final Score -->
+            <div class="final-score-box">
+                <span class="final-label">Overall Risk Score</span>
+                <span class="final-value" id="final-score">—%</span>
+            </div>
+
+            <!-- Other Risk Scores (SSL & Domain — NOT part of clone detection) -->
+            <h3>Other Risk Scores <span class="hint">(independent indicators, not included in clone detection score)</span></h3>
+            <div class="result-cards single-scores">
+                <div class="card">
+                    <span class="card-label">SSL Risk</span>
+                    <span class="card-value" id="ssl-risk">—</span>
+                </div>
+                <div class="card">
+                    <span class="card-label">Domain Risk</span>
+                    <span class="card-value" id="domain-risk">—</span>
+                </div>
+            </div>
+
+            <!-- Clone Detection Breakdown -->
+            <h3>Clone Detection Breakdown <span class="hint">(weighted scores used in final score)</span></h3>
+            <div id="breakdown-section"></div>
+
+            <!-- Per-page raw scores -->
+            <h3>Raw Comparison Scores</h3>
+            <div id="page-scores"></div>
+        </div>
+    </main>
+
+    <script src="/static2/script.js"></script>
+</body>
+
+</html>

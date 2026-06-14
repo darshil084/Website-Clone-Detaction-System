@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clone Detector — Website Phishing Scanner</title>
+    <meta name="description" content="Detect cloned and phishing websites by comparing official and suspect URLs.">
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div style="text-align:right;padding-right:20px;">
+            <a href="/logout" style="font-size:0.85rem;color:#7a7a8c;text-decoration:none;font-family:'Inter',sans-serif;">Logout →</a>
+        </div>
+        <h1>🛡️ Clone Detector</h1>
+        <p class="subtitle">Website Phishing & Clone Scanner</p>
+    </header>
+
+    <!-- Input Section -->
+    <main>
+        <div class="input-row">
+            <div class="input-box">
+                <label for="official-url">Official Website</label>
+                <input type="url" id="official-url" placeholder="https://example.com" />
+            </div>
+            <div class="input-box">
+                <label for="suspect-url">Suspect Website</label>
+                <input type="url" id="suspect-url" placeholder="https://suspect-site.com" />
+            </div>
+        </div>
+
+        <button id="scan-btn" onclick="startScan()">🔍 Scan Now</button>
+
+        <!-- Loading -->
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Scanning in progress… this may take a few minutes.</p>
+        </div>
+
+        <!-- Error -->
+        <p id="error-msg" class="hidden error-text"></p>
+
+        <!-- Results -->
+        <div id="results" class="hidden">
+
+            <h2>Scan Results</h2>
+
+            <!-- Overall Summary -->
+            <div class="overall-summary">
+                <div class="final-score-box overall-score-box">
+                    <span class="final-label">Overall Risk Score</span>
+                    <span class="final-value" id="overall-avg-score">—%</span>
+                </div>
+                <div class="summary-stats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="suspect-count">—</span>
+                        <span class="stat-label">Suspect Pages</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="official-count">—</span>
+                        <span class="stat-label">Official Pages</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- One-time scores (shown ONCE) -->
+            <h3>Domain-Level Scores <span class="hint">(computed once for the suspect domain)</span></h3>
+            <div class="result-cards single-scores">
+                <div class="card">
+                    <span class="card-label">SSL Risk</span>
+                    <span class="card-value" id="ssl-risk">—</span>
+                </div>
+                <div class="card">
+                    <span class="card-label">Domain Risk</span>
+                    <span class="card-value" id="domain-risk">—</span>
+                </div>
+                <div class="card">
+                    <span class="card-label">Favicon Similarity</span>
+                    <span class="card-value" id="favicon-sim">—</span>
+                </div>
+            </div>
+
+            <!-- Per-Suspect Results -->
+            <h3>Per Suspect Link Results <span class="hint">(each compared against all official pages)</span></h3>
+            <div id="suspect-results"></div>
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

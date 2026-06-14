@@ -1,0 +1,13 @@
+playwright
+beautifulsoup4
+lxml
+sentence-transformers
+spacy
+requests
+Pillow
+imagehash
+numpy
+torch
+transformers
+tldextract
+flask
